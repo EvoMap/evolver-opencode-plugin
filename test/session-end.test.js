@@ -60,7 +60,8 @@ test('a verified turn is distilled once its session is deleted, in a tool-less h
   assert.equal(body.platform, 'opencode');
   assert.equal(body.trigger, 'session_end');
   assert.equal(body.user_prompt, 'make the parser accept trailing commas');
-  assert.deepEqual(body.execution, { trace: [{ command: 'npm test', exit: 0 }] });
+  assert.equal(body.model, 'claude-sonnet');
+  assert.deepEqual(body.execution, { trace: [{ command: 'npm test', exit: 0, source: 'observed' }] });
   assert.deepEqual(body.distill_usage, { input: 900, output: 120 });
 });
 

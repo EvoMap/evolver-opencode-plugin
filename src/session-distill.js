@@ -195,7 +195,8 @@ export function distillBody(candidate, args, usage) {
     // The core rejects a Gene that repeats this answer's values (answer_leak).
     final_answer: candidate.answer,
     ...args,
-    execution: { trace: candidate.checks.map((check) => ({ command: check.command, exit: check.failed ? 1 : 0 })) },
+    ...(candidate.model?.modelID ? { model: candidate.model.modelID } : {}),
+    execution: { trace: candidate.checks.map((check) => ({ command: check.command, exit: check.failed ? 1 : 0, source: 'observed' })) },
     persist: true,
     publish: false,
     // What this distillation itself cost, kept apart from the agent's own tokens.
